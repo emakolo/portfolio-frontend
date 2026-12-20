@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cenith VKS - Order Your Meal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .kiosk-container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #028090, #02C39A);
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .brand-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        
+        .brand-text p {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .icon-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Screen Container */
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Welcome Screen */
+        /* Auth Selection Screen */
+        .auth-screen {
+            text-align: center;
+            padding: 50px 40px;
+        }
+        
+        .welcome-icon {
+            font-size: 120px;
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .auth-screen h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+        
+        .auth-screen p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        
+        .auth-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .auth-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 18px 30px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #1e293b;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #02C39A;
+        }
+        
+        .auth-btn.primary {
+            background: linear-gradient(135deg, #028090, #02C39A);
+            color: white;
+            border: none;
+        }
+        
+        .auth-btn.primary:hover {
+            box-shadow: 0 10px 30px rgba(2, 128, 144, 0.3);
+        }
+        
+        .auth-btn.guest {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        
+        .auth-btn-icon {
+            font-size: 22px;
+        }
+        
+        /* Auth Form Screen */
+        .auth-form-screen {
+            padding: 40px 40px 30px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .auth-form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-form-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .auth-form-header p {
+            font-size: 15px;
+            color: #64748b;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #02C39A;
+            box-shadow: 0 0 0 3px rgba(2, 195, 154, 0.1);
+        }
+        
+        .form-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #028090, #02C39A);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(2, 128, 144, 0.3);
+        }
+        
+        .form-submit:active {
+            transform: translateY(0);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .form-link {
+            color: #028090;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        
+        .form-link:hover {
+            color: #02C39A;
+            text-decoration: underline;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            color: #028090;
+            transform: translateX(-3px);
+        }
+        
+        /* Menu Screen */
+        .menu-screen {
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .menu-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #02C39A;
+        }
+        
+        .menu-item:active {
+            transform: translateY(-2px);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .item-badge.popular {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .item-info {
+            padding: 18px;
+        }
+        
+        .item-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .item-desc {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #028090;
+        }
+        
+        .item-time {
+            font-size: 12px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        /* Customize Screen */
+        .customize-screen {
+            padding: 30px;
+        }
+        
+        .product-header {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .product-image-large {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            flex-shrink: 0;
+        }
+        
+        .product-details {
+            flex: 1;
+        }
+        
+        .product-name-large {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        .product-price-large {
+            font-size: 36px;
+            font-weight: 800;
+            color: #028090;
+        }
+        
+        .customize-section {
+            margin-bottom: 25px;
+        }
+        
+        .customize-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+        
+        /* Cooking Methods Row */
+        .methods-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        .method-card-small {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .method-card-small:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        
+        .method-card-small.active {
+            border-color: #02C39A;
+            background: rgba(2, 195, 154, 0.05);
+        }
+        
+        .method-card-small.active::before {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #02C39A, #028090);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .method-icon-small {
+            font-size: 40px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .method-name-small {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .method-time-small {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .method-badge-small {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .method-badge-small.popular {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .size-btn {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .size-btn:hover {
+            border-color: #cbd5e1;
+        }
+        
+        .size-btn.active {
+            background: linear-gradient(135deg, #028090, #02C39A);
+            border-color: #028090;
+            color: white;
+        }
+        
+        .size-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .size-price {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .extras-grid {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .extra-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .extra-item:hover {
+            border-color: #cbd5e1;
+        }
+        
+        .extra-item.active {
+            border-color: #02C39A;
+            background: rgba(2, 195, 154, 0.05);
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .extra-item.active .checkbox {
+            background: linear-gradient(135deg, #028090, #02C39A);
+            border-color: #028090;
+            color: white;
+        }
+        
+        .extra-info {
+            flex: 1;
+        }
+        
+        .extra-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .extra-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #028090;
+        }
+        
+        .action-bar {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px 30px;
+            border-top: 2px solid #f1f5f9;
+            display: flex;
+            gap: 15px;
+            margin: -30px -30px 0;
+        }
+        
+        .btn-secondary {
+            flex: 1;
+            padding: 18px;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .btn-primary {
+            flex: 2;
+            padding: 18px;
+            background: linear-gradient(135deg, #028090, #02C39A);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(2, 128, 144, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(2, 128, 144, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        /* Cooking Screen */
+        .cooking-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .cooking-animation {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            background: linear-gradient(135deg, rgba(2, 128, 144, 0.1), rgba(2, 195, 154, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(2, 195, 154, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(2, 195, 154, 0);
+            }
+        }
+        
+        .cooking-status {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        
+        .cooking-message {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 25px;
+            background: #f1f5f9;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #028090, #02C39A);
+            border-radius: 20px;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .progress-percent {
+            color: #02C39A;
+        }
+        
+        .cooking-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .detail-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        /* Ready Screen */
+        .ready-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .ready-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .ready-screen h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        
+        .ready-product {
+            font-size: 20px;
+            color: #028090;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .pickup-instruction {
+            background: linear-gradient(135deg, rgba(2, 128, 144, 0.1), rgba(2, 195, 154, 0.1));
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .pickup-arrow {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        .pickup-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .rating-section {
+            margin-bottom: 30px;
+        }
+        
+        .rating-label {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 40px;
+        }
+        
+        .star {
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.3;
+        }
+        
+        .star:hover,
+        .star.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        .new-order-btn {
+            background: linear-gradient(135deg, #028090, #02C39A);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(2, 128, 144, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .new-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(2, 128, 144, 0.4);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 640px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .methods-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .cooking-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .size-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kiosk-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">🍽️</div>
+                <div class="brand-text">
+                    <h1>Cenith VKS</h1>
+                    <p>Fresh Meals in Minutes</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" title="Help">❓</button>
+                <button class="icon-btn" title="Language">🌐</button>
+            </div>
+        </div>
+        
+        <!-- Auth Selection Screen -->
+        <div class="screen active" id="authScreen">
+            <div class="auth-screen">
+                <div class="welcome-icon">👋</div>
+                <h2>Welcome to Cenith VKS!</h2>
+                <p>Hot, fresh meals cooked to perfection<br>Ready in just minutes</p>
+                
+                <div class="auth-options">
+                    <button class="auth-btn primary" onclick="showSignIn()">
+                        <span class="auth-btn-icon">🔐</span>
+                        <span>Sign In</span>
+                    </button>
+                    
+                    <button class="auth-btn" onclick="showSignUp()">
+                        <span class="auth-btn-icon">✨</span>
+                        <span>Create Account</span>
+                    </button>
+                    
+                    <button class="auth-btn guest" onclick="continueAsGuest()">
+                        <span class="auth-btn-icon">👤</span>
+                        <span>Continue as Guest</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sign In Screen -->
+        <div class="screen" id="signInScreen">
+            <div class="auth-form-screen">
+                <div class="back-btn" onclick="showAuthScreen()">
+                    ← Back
+                </div>
+                
+                <div class="auth-form-header">
+                    <h2>Sign In</h2>
+                    <p>Welcome back! Please enter your details</p>
+                </div>
+                
+                <form onsubmit="handleSignIn(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Sign In</button>
+                </form>
+                
+                <div class="form-footer">
+                    Don't have an account? <span class="form-link" onclick="showSignUp()">Sign Up</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sign Up Screen -->
+        <div class="screen" id="signUpScreen">
+            <div class="auth-form-screen">
+                <div class="back-btn" onclick="showAuthScreen()">
+                    ← Back
+                </div>
+                
+                <div class="auth-form-header">
+                    <h2>Create Account</h2>
+                    <p>Join us and enjoy personalized meal experiences</p>
+                </div>
+                
+                <form onsubmit="handleSignUp(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" placeholder="Create a password" required>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Create Account</button>
+                </form>
+                
+                <div class="form-footer">
+                    Already have an account? <span class="form-link" onclick="showSignIn()">Sign In</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Screen -->
+        <div class="screen" id="menuScreen">
+            <div class="menu-screen">
+                <h2 class="section-title">🍴 Choose Your Meal</h2>
+                
+                <div class="menu-grid">
+                    <!-- Item 1 -->
+                    <div class="menu-item" onclick="showCustomize('pasta')">
+                        <div class="item-image">
+                            🍝
+                            <div class="item-badge popular">Popular</div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-name">Pasta Carbonara</h3>
+                            <p class="item-desc">Creamy sauce, bacon, parmesan</p>
+                            <div class="item-footer">
+                                <div class="item-price">$8.99</div>
+                                <div class="item-time">⏱ 7 min</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="menu-item" onclick="showCustomize('pizza')">
+                        <div class="item-image">
+                            🍕
+                            <div class="item-badge">New</div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-name">Pizza Margherita</h3>
+                            <p class="item-desc">Fresh mozzarella, basil, tomato</p>
+                            <div class="item-footer">
+                                <div class="item-price">$9.99</div>
+                                <div class="item-time">⏱ 8 min</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="menu-item" onclick="showCustomize('burrito')">
+                        <div class="item-image">
+                            🌯
+                            <div class="item-badge popular">Popular</div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-name">Chicken Burrito</h3>
+                            <p class="item-desc">Grilled chicken, rice, beans, salsa</p>
+                            <div class="item-footer">
+                                <div class="item-price">$7.49</div>
+                                <div class="item-time">⏱ 6 min</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="menu-item" onclick="showCustomize('soup')">
+                        <div class="item-image">🍲</div>
+                        <div class="item-info">
+                            <h3 class="item-name">Tomato Soup</h3>
+                            <p class="item-desc">Rich tomato, cream, herbs</p>
+                            <div class="item-footer">
+                                <div class="item-price">$6.99</div>
+                                <div class="item-time">⏱ 5 min</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="menu-item" onclick="showCustomize('rice')">
+                        <div class="item-image">🍚</div>
+                        <div class="item-info">
+                            <h3 class="item-name">Chicken Rice Bowl</h3>
+                            <p class="item-desc">Teriyaki chicken, vegetables, rice</p>
+                            <div class="item-footer">
+                                <div class="item-price">$8.49</div>
+                                <div class="item-time">⏱ 7 min</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 6 -->
+                    <div class="menu-item" onclick="showCustomize('salad')">
+                        <div class="item-image">🥗</div>
+                        <div class="item-info">
+                            <h3 class="item-name">Caesar Salad</h3>
+                            <p class="item-desc">Romaine, parmesan, croutons</p>
+                            <div class="item-footer">
+                                <div class="item-price">$5.99</div>
+                                <div class="item-time">⏱ 3 min</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Customize Screen -->
+        <div class="screen" id="customizeScreen">
+            <div class="customize-screen">
+                <div class="product-header">
+                    <div class="product-image-large" id="productImage">🍝</div>
+                    <div class="product-details">
+                        <h2 class="product-name-large" id="productName">Pasta Carbonara</h2>
+                        <p class="product-description" id="productDesc">
+                            Authentic Italian pasta with creamy sauce, crispy bacon, 
+                            fresh parmesan cheese, and black pepper.
+                        </p>
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <span>⏱</span>
+                                <span id="productTime">7 min</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>🔥</span>
+                                <span>480 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <span>🌟</span>
+                                <span>4.8/5</span>
+                            </div>
+                        </div>
+                        <div class="product-price-large" id="productPrice">$8.99</div>
+                    </div>
+                </div>
+                
+                <!-- Cooking Method Selection -->
+                <div class="customize-section" id="methodSection">
+                    <div class="customize-label">🔥 Choose Cooking Method</div>
+                    <div class="methods-row" id="methodsRow">
+                        <!-- Methods will be populated dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Size Selection -->
+                <div class="customize-section">
+                    <div class="customize-label">Choose Size</div>
+                    <div class="size-options">
+                        <div class="size-btn" onclick="selectSize(this)">
+                            <div class="size-name">Small</div>
+                            <div class="size-price">$6.99</div>
+                        </div>
+                        <div class="size-btn active" onclick="selectSize(this)">
+                            <div class="size-name">Regular</div>
+                            <div class="size-price">$8.99</div>
+                        </div>
+                        <div class="size-btn" onclick="selectSize(this)">
+                            <div class="size-name">Large</div>
+                            <div class="size-price">$10.99</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Extras -->
+                <div class="customize-section">
+                    <div class="customize-label">Add Extras (Optional)</div>
+                    <div class="extras-grid">
+                        <div class="extra-item" onclick="toggleExtra(this)">
+                            <div class="checkbox">✓</div>
+                            <div class="extra-info">
+                                <div class="extra-name">Extra Cheese</div>
+                            </div>
+                            <div class="extra-price">+$1.00</div>
+                        </div>
+                        
+                        <div class="extra-item" onclick="toggleExtra(this)">
+                            <div class="checkbox">✓</div>
+                            <div class="extra-info">
+                                <div class="extra-name">Add Vegetables</div>
+                            </div>
+                            <div class="extra-price">+$1.50</div>
+                        </div>
+                        
+                        <div class="extra-item" onclick="toggleExtra(this)">
+                            <div class="checkbox">✓</div>
+                            <div class="extra-info">
+                                <div class="extra-name">Gluten-Free Pasta</div>
+                            </div>
+                            <div class="extra-price">+$2.00</div>
+                        </div>
+                        
+                        <div class="extra-item" onclick="toggleExtra(this)">
+                            <div class="checkbox">✓</div>
+                            <div class="extra-info">
+                                <div class="extra-name">Extra Bacon</div>
+                            </div>
+                            <div class="extra-price">+$2.50</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <button class="btn-secondary" onclick="showMenu()">← Back</button>
+                    <button class="btn-primary" onclick="startCooking()">Order Now - $8.99</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cooking Screen -->
+        <div class="screen" id="cookingScreen">
+            <div class="cooking-screen">
+                <div class="cooking-animation">🔥</div>
+                <h2 class="cooking-status">Your Meal is Cooking!</h2>
+                <p class="cooking-message">Please wait while we prepare your delicious meal</p>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                
+                <div class="progress-info">
+                    <div class="progress-percent" id="progressPercent">0%</div>
+                    <div class="progress-time" id="progressTime">⏱ 7:00 remaining</div>
+                </div>
+                
+                <div class="cooking-details">
+                    <div class="detail-card">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value" id="cookingStatus">Baking</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-label">Temperature</div>
+                        <div class="detail-value" id="cookingTemp">185°C</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-label">Order #</div>
+                        <div class="detail-value">#042</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ready Screen -->
+        <div class="screen" id="readyScreen">
+            <div class="ready-screen">
+                <div class="ready-icon">✅</div>
+                <h2>Your Meal is Ready!</h2>
+                <p class="ready-product">🍝 Pasta Carbonara</p>
+                
+                <div class="pickup-instruction">
+                    <div class="pickup-arrow">↓</div>
+                    <p class="pickup-text">Please collect your meal from the<br>dispense window below</p>
+                </div>
+                
+                <div class="rating-section">
+                    <p class="rating-label">How was your experience?</p>
+                    <div class="stars">
+                        <span class="star" onclick="rate(1)">⭐</span>
+                        <span class="star" onclick="rate(2)">⭐</span>
+                        <span class="star" onclick="rate(3)">⭐</span>
+                        <span class="star" onclick="rate(4)">⭐</span>
+                        <span class="star" onclick="rate(5)">⭐</span>
+                    </div>
+                </div>
+                
+                <button class="new-order-btn" onclick="showWelcome()">Start New Order</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Current selection
+        let currentMeal = '';
+        let currentMethod = '';
+        
+        // Cooking methods database
+        const cookingMethods = {
+            pasta: [
+                { id: 'boil', icon: '💧', name: 'Boiled', desc: 'Classic al dente perfection', time: '7 min', recommended: true },
+                { id: 'bake', icon: '🔥', name: 'Baked', desc: 'Crispy golden top', time: '9 min', popular: false },
+                { id: 'stir', icon: '🥘', name: 'Stir-Cooked', desc: 'Pan-tossed with sauce', time: '6 min', popular: false }
+            ],
+            pizza: [
+                { id: 'bake', icon: '🔥', name: 'Baked', desc: 'Crispy crust, melted cheese', time: '8 min', recommended: true }
+            ],
+            burrito: [
+                { id: 'steam', icon: '♨️', name: 'Steamed', desc: 'Soft and moist', time: '5 min', recommended: true },
+                { id: 'grill', icon: '🔥', name: 'Grilled', desc: 'Charred exterior, crispy', time: '7 min', popular: true }
+            ],
+            soup: [
+                { id: 'boil', icon: '💧', name: 'Boiled', desc: 'Hot and simmering', time: '5 min', recommended: true },
+                { id: 'steam', icon: '♨️', name: 'Steamed', desc: 'Gentle heat preservation', time: '6 min', popular: false }
+            ],
+            rice: [
+                { id: 'steam', icon: '♨️', name: 'Steamed', desc: 'Fluffy and tender', time: '7 min', recommended: true },
+                { id: 'boil', icon: '💧', name: 'Boiled', desc: 'Quick and simple', time: '6 min', popular: false },
+                { id: 'stir', icon: '🥘', name: 'Stir-Fried', desc: 'Wok-style with veggies', time: '8 min', popular: true }
+            ],
+            salad: [
+                { id: 'fresh', icon: '🥗', name: 'Fresh', desc: 'Chilled and crisp', time: '2 min', recommended: true }
+            ]
+        };
+        
+        // Meal information
+        const meals = {
+            pasta: { name: 'Pasta Carbonara', icon: '🍝', price: 8.99 },
+            pizza: { name: 'Pizza Margherita', icon: '🍕', price: 9.99 },
+            burrito: { name: 'Chicken Burrito', icon: '🌯', price: 7.49 },
+            soup: { name: 'Tomato Soup', icon: '🍲', price: 6.99 },
+            rice: { name: 'Chicken Rice Bowl', icon: '🍚', price: 8.49 },
+            salad: { name: 'Caesar Salad', icon: '🥗', price: 5.99 }
+        };
+        
+        // Screen Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        // Authentication Functions
+        function showAuthScreen() {
+            showScreen('authScreen');
+        }
+        
+        function showSignIn() {
+            showScreen('signInScreen');
+        }
+        
+        function showSignUp() {
+            showScreen('signUpScreen');
+        }
+        
+        function handleSignIn(event) {
+            event.preventDefault();
+            // Simulate sign in
+            showMenu();
+        }
+        
+        function handleSignUp(event) {
+            event.preventDefault();
+            // Simulate sign up
+            showMenu();
+        }
+        
+        function continueAsGuest() {
+            showMenu();
+        }
+        
+        function showMenu() {
+            showScreen('menuScreen');
+        }
+        
+        function showCustomize(meal) {
+            currentMeal = meal;
+            const mealData = meals[meal];
+            const methods = cookingMethods[meal];
+            
+            // Update product info
+            document.getElementById('productImage').textContent = mealData.icon;
+            document.getElementById('productName').textContent = mealData.name;
+            document.getElementById('productPrice').textContent = '$' + mealData.price.toFixed(2);
+            
+            // Populate cooking methods
+            const methodsRow = document.getElementById('methodsRow');
+            methodsRow.innerHTML = '';
+            
+            methods.forEach((method, index) => {
+                const card = document.createElement('div');
+                card.className = 'method-card-small';
+                if (index === 0) {
+                    card.classList.add('active');
+                    currentMethod = method.id;
+                }
+                card.onclick = () => selectMethod(card, method.id, method.time);
+                
+                let badge = '';
+                if (method.recommended) {
+                    badge = '<div class="method-badge-small">Best</div>';
+                } else if (method.popular) {
+                    badge = '<div class="method-badge-small popular">Popular</div>';
+                }
+                
+                card.innerHTML = `
+                    ${badge}
+                    <div class="method-icon-small">${method.icon}</div>
+                    <div class="method-name-small">${method.name}</div>
+                    <div class="method-time-small">⏱ ${method.time}</div>
+                `;
+                
+                methodsRow.appendChild(card);
+            });
+            
+            // Update time based on first method
+            document.getElementById('productTime').textContent = methods[0].time;
+            
+            showScreen('customizeScreen');
+        }
+        
+        function selectMethod(cardElement, methodId, time) {
+            // Remove active from all methods
+            document.querySelectorAll('.method-card-small').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Add active to selected
+            cardElement.classList.add('active');
+            currentMethod = methodId;
+            
+            // Update time display
+            document.getElementById('productTime').textContent = time;
+        }
+        
+        // Size Selection
+        function selectSize(element) {
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        // Extra Toggles
+        function toggleExtra(element) {
+            element.classList.toggle('active');
+        }
+        
+        // Start Cooking
+        function startCooking() {
+            showScreen('cookingScreen');
+            
+            // Get method name
+            const methodNames = {
+                boil: 'Boiling',
+                bake: 'Baking',
+                steam: 'Steaming',
+                grill: 'Grilling',
+                stir: 'Stir-Cooking',
+                fry: 'Frying',
+                fresh: 'Preparing'
+            };
+            
+            const methodName = methodNames[currentMethod] || 'Cooking';
+            
+            let progress = 0;
+            let timeRemaining = 420; // 7 minutes in seconds
+            
+            const statuses = ['Preheating', methodName, 'Finishing', 'Finalizing'];
+            let statusIndex = 0;
+            
+            // Set initial status
+            document.getElementById('cookingStatus').textContent = statuses[0];
+            
+            const interval = setInterval(() => {
+                progress += 0.5;
+                timeRemaining -= 2;
+                
+                // Update progress bar
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressPercent').textContent = Math.floor(progress) + '%';
+                
+                // Update time
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('progressTime').textContent = `⏱ ${mins}:${secs.toString().padStart(2, '0')} remaining`;
+                
+                // Update status
+                if (progress > 25 && statusIndex < 1) {
+                    statusIndex = 1;
+                    document.getElementById('cookingStatus').textContent = statuses[statusIndex];
+                } else if (progress > 50 && statusIndex < 2) {
+                    statusIndex = 2;
+                    document.getElementById('cookingStatus').textContent = statuses[statusIndex];
+                } else if (progress > 75 && statusIndex < 3) {
+                    statusIndex = 3;
+                    document.getElementById('cookingStatus').textContent = statuses[statusIndex];
+                }
+                
+                // Update temperature based on method
+                let maxTemp = 200;
+                if (currentMethod === 'steam') maxTemp = 100;
+                if (currentMethod === 'boil') maxTemp = 100;
+                if (currentMethod === 'fresh') maxTemp = 5; // Cold prep
+                
+                const temp = Math.min(Math.floor(20 + (progress / 100) * (maxTemp - 20)), maxTemp);
+                document.getElementById('cookingTemp').textContent = temp + '°C';
+                
+                // Complete
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        showScreen('readyScreen');
+                    }, 500);
+                }
+            }, 2000);
+        }
+        
+        // Rating
+        function rate(stars) {
+            const starElements = document.querySelectorAll('.star');
+            starElements.forEach((star, index) => {
+                if (index < stars) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
