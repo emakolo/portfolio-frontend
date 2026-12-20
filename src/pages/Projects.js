@@ -7,7 +7,7 @@ const Projects = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userProjects, setUserProjects] = useState(() => {
+  const [userProjects] = useState(() => {
     // Load user projects from localStorage
     const saved = localStorage.getItem('userProjects');
     return saved ? JSON.parse(saved) : [];
